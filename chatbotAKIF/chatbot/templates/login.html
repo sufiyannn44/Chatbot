@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="blockchain-background"></div>
+    <div class="login-container">
+        <h1 class="heading">Login</h1>
+        <p class="subheading">Enter your username to continue</p>
+        
+        <form class="login-form" action="{{ url_for('login_process') }}" method="POST">
+            <div class="form-group">
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="Password (any input works)" required>
+            </div>
+            <button type="submit" class="login-button">Access Secure Chat</button>
+        </form>
+        
+        <div class="back-link">
+            <a href="{{ url_for('welcome') }}">Back to Welcome</a>
+        </div>
+    </div>
+</body>
+</html>

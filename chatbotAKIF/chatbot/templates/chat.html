@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="chat-page">
+    <div class="blockchain-background"></div>
+    
+    <div class="chat-header-nav">
+        <h1>AI Chatbot</h1>
+        <div class="user-controls">
+            <span class="username">{{ username }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <button class="logout-button">Logout</button>
+            </a>
+        </div>
+    </div>
+    
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot">
+                Hello {{ username }}! I'm your AI assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
